@@ -1,6 +1,6 @@
 # Software and datasets.
 #
-# Shown on /research/ via the {{< software >}} shortcode, in the order written
+# Shown on /software/ via the {{< software >}} shortcode, in the order written
 # here. `label` is the text shown above the name. Zenodo links use the concept
 # DOI, which always resolves to the latest version.
 #

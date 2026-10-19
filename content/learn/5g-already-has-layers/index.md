@@ -10,9 +10,11 @@ tags:
     - "IPC model"
     - "User plane"
     - "EFCP"
+aliases:
+    - "/posts/5g-already-has-layers/"
 ---
 
-A while ago I wrote about [network slicing from the UPF's point of view](/posts/understanding-network-slicing/) and slipped in a diagram that drew the 5G user plane as a stack of layers. That diagram deserves a post of its own, because once you read 5G that way, 6G-RUPA stops looking like a new architecture. It looks like the same one with two restrictions lifted.
+A while ago I wrote about [network slicing from the UPF's point of view](/learn/understanding-network-slicing/) and slipped in a diagram that drew the 5G user plane as a stack of layers. That diagram deserves a post of its own, because once you read 5G that way, 6G-RUPA stops looking like a new architecture. It looks like the same one with two restrictions lifted.
 
 ## Reading 5G as layers
 
@@ -34,7 +36,7 @@ The N Layer carries the user's traffic end to end. The N−1 Layers carry it hop
 
 Look closely at that N Layer and it isn't one protocol. On the radio side it's SDAP and PDCP over the data radio bearer; in the core it's GTP-U over UDP and IP. The halves meet at the gNB, which has to lift every packet out of one and put it into the other, stripping the SDAP header and adding a GTP-U one on the way up, and the reverse on the way down.
 
-A router in the middle of a layer should read an address and pick an output. The gNB works as a translator between two protocols instead, and the cost shows up further along the path: since the core half is a tunnel with an identifier per session, the UPF at the far end turns into an anchor that keeps state for every session it serves. That's the growth problem from the [previous article](/posts/5g-core-grows-with-its-users/), and it starts here.
+A router in the middle of a layer should read an address and pick an output. The gNB works as a translator between two protocols instead, and the cost shows up further along the path: since the core half is a tunnel with an identifier per session, the UPF at the far end turns into an anchor that keeps state for every session it serves. That's the growth problem from the [previous article](/learn/5g-core-grows-with-its-users/), and it starts here.
 
 ## Policies you can't swap
 

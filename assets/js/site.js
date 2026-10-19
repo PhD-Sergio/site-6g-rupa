@@ -37,6 +37,20 @@ document.querySelectorAll("[data-youtube]").forEach((link) => {
   });
 });
 
+// Google Drive videos: same idea, with Drive's preview player.
+document.querySelectorAll("[data-drive]").forEach((link) => {
+  link.addEventListener("click", (event) => {
+    event.preventDefault();
+    const player = document.createElement("iframe");
+    player.src = `https://drive.google.com/file/d/${link.dataset.drive}/preview`;
+    player.title = link.dataset.title || "Video";
+    player.allow = "autoplay; encrypted-media; fullscreen";
+    player.allowFullscreen = true;
+    link.replaceWith(player);
+    player.focus();
+  });
+});
+
 // Software demos: a muted loop plays over the screenshot while its entry is
 // hovered or focused. Nothing is downloaded until then.
 (() => {

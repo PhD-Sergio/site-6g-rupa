@@ -15,8 +15,13 @@ pageRef = "research"
 weight = 20
 
 [[main]]
-name = "Articles"
-pageRef = "posts"
+name = "Software"
+pageRef = "software"
+weight = 22
+
+[[main]]
+name = "Learn"
+pageRef = "learn"
 weight = 25
 
 [[main]]

@@ -1,7 +1,7 @@
 {{- /* Links to the neighbouring entries of a dated section (news, articles). */ -}}
-{{- if and .IsPage (in (slice "news" "posts") .Section) }}
+{{- if and .IsPage (in (slice "news" "learn") .Section) }}
   {{- $list := .CurrentSection.RegularPages }}
-  {{- if eq .Section "posts" }}
+  {{- if eq .Section "learn" }}
     {{- $list = where $list "Params.categories" "intersect" (slice "Article" "article") }}
   {{- end }}
   {{- $older := "" }}
@@ -17,7 +17,7 @@
     {{- end }}
   {{- end }}
   {{- if and $found (or $older $newer) }}
-<nav class="pager" aria-label="More {{ lower .CurrentSection.LinkTitle }}">
+<nav class="pager" aria-label="More {{ cond (eq .Section "learn") "explainers" (lower .CurrentSection.LinkTitle) }}">
   {{- with $older }}
   <a class="pager__link" href="{{ .RelPermalink }}" rel="prev">
     <span class="pager__label">Older</span>

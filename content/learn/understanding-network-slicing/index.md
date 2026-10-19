@@ -11,6 +11,8 @@ tags:
     - "3GPP"
     - "UPF"
     - "Network Slicing"
+aliases:
+    - "/posts/understanding-network-slicing/"
 ---
 
 This post clarifies what a "network slice" means in 3GPP terms, but from a user-plane (UPF) perspective. The punchline is that slicing mostly shows up as *policy and resource partitioning* around otherwise familiar user-plane mechanisms.

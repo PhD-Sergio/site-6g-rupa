@@ -1,6 +1,6 @@
 {{ define "main" }}
 {{- $publications := (partialCached "data.html" .).publications }}
-{{- $paper := index (where $publications "kind" "paper") 0 }}
+{{- $paper := index (where $publications "position" true) 0 }}
 <section class="hero wrap">
   <h1 class="hero__title">
     <span class="hero__name">{{ site.Params.brand | default site.Title }}</span>
@@ -24,6 +24,21 @@
     {{ partial "layer-diagram.html" . }}
   </div>
 </section>
+
+{{- $start := "" }}
+{{- range (partialCached "data.html" .).videos }}{{ if and (not $start) (or .youtube .drive) }}{{ $start = . }}{{ end }}{{ end }}
+{{- with $start }}
+<section class="wrap" aria-labelledby="home-start">
+  <div class="band">
+    <h2 class="band__title" id="home-start">Start here</h2>
+    <div class="seminar">
+      {{ partial "video-facade.html" (dict "item" .) }}
+      <h3 class="seminar__title"><a href="{{ "/learn/" | relURL }}">{{ .title }}</a></h3>
+      <p class="seminar__meta">Video {{ .number }} of the series{{ with .duration }}, {{ . }}{{ end }}. <a href="{{ "/learn/" | relURL }}">All videos and explainers</a></p>
+    </div>
+  </div>
+</section>
+{{- end }}
 
 {{- $talk := "" }}
 {{- range where $publications "kind" "talk" }}{{ if and (not $talk) .youtube }}{{ $talk = . }}{{ end }}{{ end }}
@@ -69,15 +84,15 @@
 </section>
 {{- end }}
 
-{{- $articles := where (where site.RegularPages "Section" "posts") "Params.categories" "intersect" (slice "Article" "article") }}
+{{- $articles := where (where site.RegularPages "Section" "learn") "Params.categories" "intersect" (slice "Article" "article") }}
 {{- with $articles }}
 <section class="wrap" aria-labelledby="home-articles">
   <div class="band">
-    <h2 class="band__title" id="home-articles">Articles</h2>
+    <h2 class="band__title" id="home-articles">Learn</h2>
     <div>
       {{ partial "entry-list.html" (dict "pages" (first 3 .ByDate.Reverse)) }}
-      {{- with site.GetPage "/posts" }}
-      <p class="more"><a href="{{ .RelPermalink }}">All articles</a></p>
+      {{- with site.GetPage "/learn" }}
+      <p class="more"><a href="{{ .RelPermalink }}">All videos and explainers</a></p>
       {{- end }}
     </div>
   </div>

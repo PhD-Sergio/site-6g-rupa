@@ -1,0 +1,35 @@
+# The 6G-RUPA video series, in watching order.
+#
+# Shown on /learn/ and, for the first video with a player, on the home page.
+# A video plays from YouTube when `youtube` (the video id) is set, otherwise
+# from Google Drive when `drive` (the file id from drive.google.com/file/d/<id>/)
+# is set; the file must be shared as "Anyone with the link". Without either,
+# the entry is listed as coming soon. `image` (under assets/) is the poster.
+
+- number: 1
+  title: "6G-RUPA: one layer for every network"
+  description: >-
+    The general introduction. Why today's user plane is a special case of a
+    general pattern, how each layer is tuned to its scope, why state follows
+    the network instead of its users, and how a network built this way can
+    keep evolving.
+  duration: "10:06"
+  image: img/learn/video-01.jpg
+  drive: ""
+  youtube: ""
+
+- number: 2
+  title: "Inside a national operator"
+  description: How much forwarding state a national 5G core holds, and what 6G-RUPA needs for the same network.
+
+- number: 3
+  title: "What happens when you move"
+  description: Handovers inside one operator and across operators, without rebuilding the session.
+
+- number: 4
+  title: "Satellites in orbit"
+  description: A satellite layer with its own addressing and routing policies, joined to terrestrial networks.
+
+- number: 5
+  title: "The prototype on real machines"
+  description: 6G-RUPA running on Linux, driven by an unmodified 5G core.

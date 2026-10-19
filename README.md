@@ -14,10 +14,11 @@ hugo server
 ## Where things live
 
 ```
-content/                 Markdown pages: about, research, contact, news/, posts/ (articles)
+content/                 Markdown pages: about, research, software, contact, news/, learn/ (explainers)
 content/_index.md        Home page hero text (deck in front matter, intro in the body)
 data/publications.yaml   Papers, preprints, posters and talks (home page and /research/)
-data/software.yaml       Software and datasets, listed on /research/
+data/software.yaml       Software and datasets, listed on /software/
+data/videos.yaml         The video series, shown on /learn/ and (first playable one) on the home page
 assets/img/research/     Publication pages, logos and screenshots used by those two files
 layouts/                 Page templates, partials, shortcodes and Markdown render hooks
 layouts/_partials/layer-diagram.html   The recursive layer diagram on the home page
@@ -30,8 +31,12 @@ static/fonts/            Self-hosted Archivo and Source Serif 4 (SIL OFL)
 
 - **News**: add a page bundle under `content/news/` with `title`, `description`
   and `date`. The description is shown in lists and under the title.
-- **Articles**: add a page bundle under `content/posts/` with
-  `categories: ["Article"]`; the articles list only shows that category.
+- **Explainers**: add a page bundle under `content/learn/` with
+  `categories: ["Article"]`; the Learn page only lists that category.
+  `content/posts/` only holds older copies of news items; `/posts/` redirects to `/learn/`.
+- **Videos**: add or update an entry in `data/videos.yaml`. Set `youtube`
+  (video id) or `drive` (Google Drive file id, shared as "Anyone with the
+  link"); without either the video is listed as coming soon.
 - **Publications**: add an entry to `data/publications.yaml` with `kind` set
   to `paper`, `preprint`, `poster` or `talk`. On a page, list them with
   `{{< publications >}}` or filter: `{{< publications kind="poster,talk" >}}`.

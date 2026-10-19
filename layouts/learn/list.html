@@ -1,0 +1,45 @@
+{{ define "main" }}
+{{- /* Videos (data/videos.yaml) first, then the written explainers. */}}
+{{- $videos := (partialCached "data.html" .).videos }}
+{{- $explainers := where .RegularPages "Params.categories" "intersect" (slice "Article" "article") }}
+<div class="wrap">
+  <header class="page-head">
+    <h1 class="page-head__title">{{ .Title | emojify }}</h1>
+    {{- with .Description }}
+    <p class="page-head__desc">{{ . }}</p>
+    {{- end }}
+  </header>
+
+  {{- with $videos }}
+  <section class="band" aria-labelledby="learn-videos">
+    <h2 class="band__title" id="learn-videos">Video series</h2>
+    <ol class="series">
+      {{- range . }}
+      {{- $playable := or .youtube .drive }}
+      <li class="series__item{{ if not $playable }} series__item--soon{{ end }}">
+        {{- if .image }}
+        {{ partial "video-facade.html" (dict "item" .) }}
+        {{- end }}
+        <p class="series__meta">Video {{ .number }}{{ if not $playable }} · coming soon{{ else }}{{ with .duration }} · {{ . }}{{ end }}{{ end }}</p>
+        <h3 class="series__title">{{ .title }}</h3>
+        {{- with .description }}
+        <p class="series__desc">{{ . }}</p>
+        {{- end }}
+      </li>
+      {{- end }}
+    </ol>
+  </section>
+  {{- end }}
+
+  <section class="band" aria-labelledby="learn-explainers">
+    <h2 class="band__title" id="learn-explainers">Written explainers</h2>
+    <div>
+      {{- with $explainers }}
+      {{ partial "entry-list.html" (dict "pages" .ByDate.Reverse) }}
+      {{- else }}
+      <p class="empty">No explainers yet.</p>
+      {{- end }}
+    </div>
+  </section>
+</div>
+{{ end }}

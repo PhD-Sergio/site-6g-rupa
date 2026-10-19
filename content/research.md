@@ -1,9 +1,9 @@
 ---
 title: Research
-description: Publications, preprints, talks, software and data from the 6G-RUPA project.
+description: Publications, preprints, posters and talks from the 6G-RUPA project.
 showDate: false
 showTableOfContents: false
-# Wider column for the publication and software pictures; paragraphs keep their reading width.
+# Wider column for the publication pictures; paragraphs keep their reading width.
 wide: true
 ---
 
@@ -11,7 +11,7 @@ Welcome to the research section! Here you can find all the information related t
 
 ## Publications
 
-A position paper that introduces the core concepts of 6G-RUPA, outlining its potential to improve future mobile networks:
+Peer-reviewed journal articles, newest first. The 2024 position paper introduces the core concepts of 6G-RUPA; the 2026 IEEE Access article quantifies its forwarding state on national operator networks.
 
 {{< publications kind="paper" >}}
 
@@ -23,9 +23,7 @@ A position paper that introduces the core concepts of 6G-RUPA, outlining its pot
 
 {{< publications kind="poster,talk" >}}
 
-## Software and data
-
-{{< software >}}
+The simulators, prototypes and datasets behind these results are on the [Software](/software/) page.
 
 ## Ongoing research
 

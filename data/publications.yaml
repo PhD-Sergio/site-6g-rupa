@@ -14,6 +14,29 @@
 
 - kind: paper
   label: Journal article
+  year: 2026
+  title: "Beyond 5G Architectural Constraints: Designing Scalable-by-Design User Planes for Mobile Networks via 6G-RUPA"
+  authors:
+    - Sergio Giménez-Antón
+    - Eduard Grasa
+    - John Day
+    - Maryan Rizinski
+    - Lubomir Chitkushev
+    - Jordi Perelló
+  venue: "*IEEE Access*"
+  url: https://doi.org/10.1109/ACCESS.2026.3743970
+  image: img/research/pub-mno-scalability-2026.png
+  visual: figure
+  links:
+    - name: DOI 10.1109/ACCESS.2026.3743970
+      url: https://doi.org/10.1109/ACCESS.2026.3743970
+    - name: Preprint on Recercat
+      url: https://hdl.handle.net/2072/489603
+    - name: Dataset on CORA
+      url: https://doi.org/10.34810/data3210
+
+- kind: paper
+  label: Journal article
   year: 2024
   title: "6G-RUPA: A Flexible, Scalable, and Energy-Efficient User Plane Architecture for Next-Generation Mobile Networks"
   authors:
@@ -23,6 +46,7 @@
     - Andrés Cárdenas
   venue: "*Computers* 13, no. 8: 186. MDPI"
   note: Cover article
+  position: true   # the home page links this as "the position paper"
   url: https://doi.org/10.3390/computers13080186
   image: img/research/pub-computers-2024.png
   visual: page
@@ -55,27 +79,6 @@
       url: https://doi.org/10.5281/zenodo.20920698
     - name: Evaluation data
       url: https://doi.org/10.5281/zenodo.20744445
-
-- kind: preprint
-  label: Preprint
-  year: 2026
-  title: "Beyond 5G Architectural Constraints: Designing Scalable-by-Design User Planes for Mobile Networks via 6G-RUPA"
-  authors:
-    - Sergio Giménez-Antón
-    - Eduard Grasa
-    - John Day
-    - Maryan Rizinski
-    - Lubomir Chitkushev
-    - Jordi Perelló
-  venue: Recercat
-  url: https://hdl.handle.net/2072/489603
-  image: img/research/pub-mno-scalability-2026.png
-  visual: figure
-  links:
-    - name: Recercat
-      url: https://hdl.handle.net/2072/489603
-    - name: Dataset on CORA
-      url: https://doi.org/10.34810/data3210
 
 - kind: poster
   label: Poster

@@ -10,6 +10,8 @@ tags:
     - "UPF"
     - "Scalability"
     - "Forwarding state"
+aliases:
+    - "/posts/5g-core-grows-with-its-users/"
 ---
 
 Every time a phone opens a data session, the User Plane Function (UPF) that anchors it writes a small record into memory. One record costs almost nothing. A national operator has tens of millions of them, though, and the UPF has to find the right one for every packet it forwards.
@@ -69,6 +71,10 @@ To see the difference at operator scale, we built [PLMN-GraphSim](https://github
 
 For Movistar, the 5G forwarding state across the core comes to 1,395 MB, while 6G-RUPA needs 0.82 MB for the same topology: roughly 1,700 times less. Verizon's larger network gives 9,435 MB against 2.06 MB, about 4,600 times less.
 
+{{< alert >}}
+**Update, October 2026.** The peer-reviewed version of this work is now published in [IEEE Access](https://doi.org/10.1109/ACCESS.2026.3743970), and its figures differ from the preprint's: 1,394 MiB against 0.53 MiB for Movistar (2,626 times less) and 9,436 MiB against 1.30 MiB for Verizon (7,283 times less). The conclusion is the same, three to four orders of magnitude, and the rest of this article still follows the preprint.
+{{< /alert >}}
+
 {{< figure src="images/memory-vs-users-movistar-spain.png" alt="Line chart of forwarding-state memory against active sessions. The 5G line rises steadily to about 460 MB at 40 million sessions; the 6G-RUPA line stays at zero." caption="Forwarding-state memory in a centralized UPF of the simulated Movistar network in Spain, as the number of active sessions grows. From the preprint." >}}
 
 I care more about the shape of that chart than about the exact figures, which depend on how many bytes each entry takes. The 5G line is straight because every session adds the same few entries; the 6G-RUPA line stays flat because it only moves when someone builds a base station.
@@ -83,6 +89,6 @@ There's a second effect that's easier to miss. The QoS and billing rules that st
 
 ## What stays the same
 
-The 5G control plane stays: the SMF, the Access and Mobility Management Function (AMF) and the Policy Control Function (PCF) keep their jobs, and the GUPF takes the UPF's place. Radio bearers and QoS flows stay too. How that fits together is the subject of the next article, [5G already has layers. It just can't change their policies](/posts/5g-already-has-layers/).
+The 5G control plane stays: the SMF, the Access and Mobility Management Function (AMF) and the Policy Control Function (PCF) keep their jobs, and the GUPF takes the UPF's place. Radio bearers and QoS flows stay too. How that fits together is the subject of the next article, [5G already has layers. It just can't change their policies](/learn/5g-already-has-layers/).
 
-The [preprint](https://hdl.handle.net/2072/489603) has the full model and the rest of the results. PLMN-GraphSim is [open source](https://github.com/Fundacio-i2CAT/PLMN-GraphSim) and its [input data](https://doi.org/10.34810/data3210) is public, and if you'd rather listen than read, I gave a [27-minute seminar](https://www.youtube.com/watch?v=19YaJ6ufPfw) on this at Boston University last fall.
+The [IEEE Access paper](https://doi.org/10.1109/ACCESS.2026.3743970) has the full model and the rest of the results (the [preprint](https://hdl.handle.net/2072/489603) is still available). PLMN-GraphSim is [open source](https://github.com/Fundacio-i2CAT/PLMN-GraphSim) and its [input data](https://doi.org/10.34810/data3210) is public, and if you'd rather listen than read, I gave a [27-minute seminar](https://www.youtube.com/watch?v=19YaJ6ufPfw) on this at Boston University last fall.
