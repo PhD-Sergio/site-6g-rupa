@@ -6,7 +6,7 @@
   spans 4 units (UE 0–4, gNB 4–8, UPF 8–12, Host 12–16). `nodes` marks where a
   layer has a process inside a system, and `relays` the one place a system
   forwards (one relay per system, as in the packet walkthrough of
-  content/posts/follow-a-ping-through-the-layers). `step` orders the entrance
+  content/learn/follow-a-ping-through-the-layers). `step` orders the entrance
   animation, bottom layer first. Layer names follow that walkthrough: the
   operator layer (the papers' N Layer) over a radio link and a core link (N−1).
 */ -}}
@@ -63,7 +63,7 @@
     </div>
     <div>
       <dt><span class="swatch swatch--relay"></span>Relay</dt>
-      <dd>Where a system forwards: the gNB in the operator layer, the GUPF in the PDU layer. Each system relays in one layer at most.{{ with site.GetPage "/posts/follow-a-ping-through-the-layers" }} <a href="{{ .RelPermalink }}">Understand how this works</a>.{{ end }}</dd>
+      <dd>Where a system forwards: the gNB in the operator layer, the GUPF in the PDU layer. Each system relays in one layer at most.{{ with site.GetPage "/learn/follow-a-ping-through-the-layers" }} <a href="{{ .RelPermalink }}">Understand how this works</a>.{{ end }}</dd>
     </div>
     <div>
       <dt><span class="swatch swatch--base"></span>Existing links</dt>

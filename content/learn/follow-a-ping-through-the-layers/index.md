@@ -11,9 +11,11 @@ tags:
     - "RINA"
     - "IPC model"
     - "Roaming"
+aliases:
+    - "/posts/follow-a-ping-through-the-layers/"
 ---
 
-The [previous article](/posts/5g-already-has-layers/) ended on stacking another layer on top of the operator's own for mobility and roaming between operators, and then left it there. Here I'll call them by what they cover: the operator's layer (the N Layer last time) and an internetwork layer shared by operators (the N+1). Before drawing what the internetwork layer does, I wanted to be sure what a single box does with a packet, because that's exactly where our own figures went wrong.
+The [previous article](/learn/5g-already-has-layers/) ended on stacking another layer on top of the operator's own for mobility and roaming between operators, and then left it there. Here I'll call them by what they cover: the operator's layer (the N Layer last time) and an internetwork layer shared by operators (the N+1). Before drawing what the internetwork layer does, I wanted to be sure what a single box does with a packet, because that's exactly where our own figures went wrong.
 
 So here's one `ping 8.8.8.8`, followed box by box. Every layer puts its own envelope around the packet and writes its own destination on it, and a box opens envelopes from the outside in until it finds one addressed to someone else. That layer forwards the packet, and it's the only layer in that box that ever does. Press **Next box** or click any box in the figure.
 

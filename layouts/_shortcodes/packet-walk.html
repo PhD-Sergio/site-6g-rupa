@@ -2,7 +2,7 @@
   An interactive walkthrough of one packet through a layered path.
   Usage: {{< packet-walk src="one-operator.json" caption="..." >}}
   The JSON (a page resource) holds the figure as SVG plus the steps; it is built by
-  tools/packet-walk/build.py (python3 tools/packet-walk/build.py content/posts/<post>). The script and styles load once per page.
+  tools/packet-walk/build.py (python3 tools/packet-walk/build.py content/learn/<post>). The script and styles load once per page.
 */ -}}
 {{- $src := .Get "src" }}
 {{- $res := .Page.Resources.Get $src }}
