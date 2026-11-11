@@ -60,4 +60,4 @@ Keeping the radio side is deliberate. It means 6G-RUPA can go into existing 5G n
 
 When I first drew this out, last October, the conclusion caught me off guard: 6G-RUPA is a generalization of the 5G user plane. It keeps the layers that already work and turns the split N Layer into a single protocol whose policies you get to choose.
 
-The layer mapping and the figures come from our preprint, [Beyond 5G Architectural Constraints](https://hdl.handle.net/2072/489603). The original proposal is in the [6G-RUPA position paper](https://doi.org/10.3390/computers13080186).
+The layer mapping and the figures come from our preprint, [Beyond 5G Architectural Constraints](https://hdl.handle.net/2072/489603), now published in [IEEE Access](https://doi.org/10.1109/ACCESS.2026.3743970). The original proposal is in the [6G-RUPA position paper](https://doi.org/10.3390/computers13080186).

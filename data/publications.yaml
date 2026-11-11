@@ -15,6 +15,31 @@
 - kind: paper
   label: Journal article
   year: 2026
+  title: "Topological Forwarding for LEO Constellations: A Scope-Specific Routing Policy in a Recursive User-Plane Architecture"
+  authors:
+    - Sergio Giménez-Antón
+    - Eduard Grasa
+    - Jordi Perelló
+    - Maryan Rizinski
+    - Mohammadreza Mosahebfard
+    - John Day
+    - Lubomir Chitkushev
+  venue: "*Computer Networks*, art. 112923"
+  note: Open access
+  url: https://doi.org/10.1016/j.comnet.2026.112923
+  image: img/research/pub-leo-topological-2026.png
+  visual: page
+  links:
+    - name: DOI 10.1016/j.comnet.2026.112923
+      url: https://doi.org/10.1016/j.comnet.2026.112923
+    - name: Preprint on SSRN
+      url: https://doi.org/10.2139/ssrn.7163182
+    - name: Evaluation data
+      url: https://doi.org/10.5281/zenodo.20744445
+
+- kind: paper
+  label: Journal article
+  year: 2026
   title: "Beyond 5G Architectural Constraints: Designing Scalable-by-Design User Planes for Mobile Networks via 6G-RUPA"
   authors:
     - Sergio Giménez-Antón
@@ -23,7 +48,7 @@
     - Maryan Rizinski
     - Lubomir Chitkushev
     - Jordi Perelló
-  venue: "*IEEE Access*"
+  venue: "*IEEE Access* 14: 160298–160318"
   url: https://doi.org/10.1109/ACCESS.2026.3743970
   image: img/research/pub-mno-scalability-2026.png
   visual: figure
@@ -55,30 +80,6 @@
       url: https://doi.org/10.3390/computers13080186
     - name: Announcement
       url: /news/20240716-mdpi-computers-journal/
-
-- kind: preprint
-  label: Preprint
-  year: 2026
-  title: "Topological Forwarding for LEO Constellations: A Scope-Specific Routing Policy in a Recursive User-Plane Architecture"
-  authors:
-    - Sergio Giménez-Antón
-    - Eduard Grasa
-    - Jordi Perelló
-    - Maryan Rizinski
-    - Mohammadreza Mosahebfard
-    - John Day
-    - Lubomir Chitkushev
-  venue: SSRN and Zenodo
-  url: https://zenodo.org/records/20920699/files/main.pdf
-  image: img/research/pub-leo-topological-2026.png
-  visual: page
-  links:
-    - name: SSRN
-      url: https://doi.org/10.2139/ssrn.7163182
-    - name: PDF on Zenodo
-      url: https://doi.org/10.5281/zenodo.20920698
-    - name: Evaluation data
-      url: https://doi.org/10.5281/zenodo.20744445
 
 - kind: poster
   label: Poster

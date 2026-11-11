@@ -60,7 +60,7 @@
     Forwarding-state, routing-update, stability, delivery and path-stretch
     results for link-state, topological and explicit-path routing across
     Starlink, OneWeb, Kuiper and Telesat, generated with LEOPath. Supports the
-    topological forwarding preprint.
+    topological forwarding article in Computer Networks.
   links:
     - name: Zenodo
       url: https://doi.org/10.5281/zenodo.20744445
@@ -75,7 +75,7 @@
     Processed demographics and cellular-network topology for Spain and the
     USA (from INE, the US Census Bureau and OpenCellID), used as input to
     PLMN-GraphSim to reproduce the experiments in the Beyond 5G
-    architectural constraints preprint.
+    architectural constraints article in IEEE Access.
   links:
     - name: CORA
       url: https://doi.org/10.34810/data3210
