@@ -7,7 +7,8 @@
 # `kind: data` marks a dataset; datasets are listed after the software, as
 # compact text cards.
 #
-# Pictures live under assets/: `logo` replaces the name when set, `image` is
+# Pictures live under assets/: `logo` replaces the name when set (an SVG
+# `logo` is a bare mark, so it sits beside the name instead), `image` is
 # the screenshot, `video` (optional) plays in place of it on hover, and
 # `fit: contain` shows the whole image instead of filling the frame.
 # `demo` is a live demo: the screenshot opens it instead of `url`.
@@ -38,6 +39,7 @@
 - name: PLMN-GraphSim
   label: Software, Julia
   url: https://github.com/Fundacio-i2CAT/PLMN-GraphSim
+  logo: img/research/plmn-graphsim-logo.svg
   image: img/research/plmn-graphsim-spain.png
   fit: contain
   description: >-

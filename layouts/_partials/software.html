@@ -40,8 +40,13 @@
       <h{{ $level }} class="sw__name">
         {{- with .url }}<a href="{{ . | relURL }}">{{ end -}}
         {{- with $logo -}}
+          {{- if eq .MediaType.SubType "svg" -}}
+          {{- /* A bare mark, not a wordmark: keep the name as text beside it. */ -}}
+          <span class="sw__lockup"><img class="sw__mark" src="{{ .RelPermalink }}" width="40" height="40" alt="">{{ $item.name }}</span>
+          {{- else -}}
           {{- $l := .Resize "320x webp q85" -}}
           <img class="sw__logo" src="{{ $l.RelPermalink }}" width="{{ $l.Width }}" height="{{ $l.Height }}" alt="{{ $item.name }}">
+          {{- end -}}
         {{- else -}}
           {{ $item.name }}
         {{- end -}}
