@@ -1,7 +1,9 @@
 {{- /*
   Entries from data/software.yaml: software as rows with a screenshot, then
   datasets (`kind: data`) as compact text cards.
-  Params: level (name heading level, default 3).
+  Params:
+    level     name heading level, default 3
+    featured  true to list only the software marked `featured`
 
   The screenshot links to the live demo when there is one, otherwise to the
   same place as the name. With `video`, a muted loop plays over the
@@ -11,6 +13,7 @@
 {{- $all := (partialCached "data.html" .).software -}}
 {{- $software := where $all "kind" "!=" "data" -}}
 {{- $data := where $all "kind" "data" -}}
+{{- if .featured }}{{ $software = where $software "featured" true }}{{ $data = slice }}{{ end -}}
 {{- with $software }}
 <ul class="sw-list">
   {{- range . }}
@@ -40,8 +43,13 @@
       <h{{ $level }} class="sw__name">
         {{- with .url }}<a href="{{ . | relURL }}">{{ end -}}
         {{- with $logo -}}
+          {{- if eq .MediaType.SubType "svg" -}}
+          {{- /* A bare mark, not a wordmark: keep the name as text beside it. */ -}}
+          <span class="sw__lockup"><img class="sw__mark" src="{{ .RelPermalink }}" width="40" height="40" alt="">{{ $item.name }}</span>
+          {{- else -}}
           {{- $l := .Resize "320x webp q85" -}}
           <img class="sw__logo" src="{{ $l.RelPermalink }}" width="{{ $l.Width }}" height="{{ $l.Height }}" alt="{{ $item.name }}">
+          {{- end -}}
         {{- else -}}
           {{ $item.name }}
         {{- end -}}
@@ -49,6 +57,9 @@
       </h{{ $level }}>
       {{- with .description }}
       <p class="pub__desc">{{ . }}</p>
+      {{- end }}
+      {{- with .explained }}
+      <p class="pub__explained"><a href="{{ . | relURL }}">Read it in plain words</a></p>
       {{- end }}
       {{- with .links }}
       <ul class="pub__links">

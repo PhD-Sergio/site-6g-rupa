@@ -16,7 +16,7 @@ aliases:
 
 Every time a phone opens a data session, the User Plane Function (UPF) that anchors it writes a small record into memory. One record costs almost nothing. A national operator has tens of millions of them, though, and the UPF has to find the right one for every packet it forwards.
 
-That record is why the 5G user plane gets more expensive as it grows. It's also what 6G-RUPA gets rid of. Below I open the record up and put numbers on what changes when forwarding runs on addresses instead of tunnels, using figures from our preprint, [Beyond 5G Architectural Constraints](https://hdl.handle.net/2072/489603), and from PLMN-GraphSim, the simulator we built to test the model on real operator topologies.
+That record is why the 5G user plane gets more expensive as it grows. It's also what 6G-RUPA gets rid of. Below I open the record up and put numbers on what changes when forwarding runs on addresses instead of tunnels, using figures from our [IEEE Access paper](https://doi.org/10.1109/ACCESS.2026.3743970) and from PLMN-GraphSim, the simulator we built to test the model on national networks.
 
 ## What a UPF remembers about your session
 
@@ -33,7 +33,7 @@ Next to the rules sit the tunnel identifiers. A PDU session has a Tunnel Endpoin
 
 ## The part that won't shrink
 
-QoS rules and usage counters aren't what separates 5G from 6G-RUPA. Both architectures need per-user state for billing and QoS enforcement, so the preprint leaves those out of the comparison and counts only the forwarding state.
+QoS rules and usage counters aren't what separates 5G from 6G-RUPA. Both architectures need per-user state for billing and QoS enforcement, so the comparison below leaves those out and counts only the forwarding state.
 
 What's left per session is small, a tunnel entry and a forwarding rule for each direction, but none of it merges. A TEID names one session at one tunnel endpoint, so ten thousand phones behind the same gNB need ten thousand pairs of entries, even though all of their traffic takes the same path. The UPF can't write "everything for gNB A goes this way" because the fields it matches on (the TEID going up, the phone's IP address coming down) identify a session, not a place in the network.
 
@@ -61,27 +61,25 @@ The GUPF serving the same phones needs three rows (the addresses are illustrativ
 | `1.2.0/24`, everything behind gNB B | Send to gNB B |
 | The data network gateway | Send it out to the data network |
 
-A new gNB adds a row. Another hundred thousand phones behind gNBs the GUPF already knows add nothing, which is why the preprint describes the GUPF's forwarding state as growing with the topology it serves rather than with its users.
+A new gNB adds a row. Another hundred thousand phones behind gNBs the GUPF already knows add nothing, which is why the paper describes the GUPF's forwarding state as growing with the topology it serves rather than with its users.
 
-One caveat on scope: all of this is about the core. Base stations keep per-phone radio state in both designs, and the preprint doesn't count it.
+One caveat on scope: all of this is about the core. Base stations keep per-phone radio state in both designs, and the paper doesn't count it.
 
 ## How much memory that is
 
-To see the difference at operator scale, we built [PLMN-GraphSim](https://github.com/Fundacio-i2CAT/PLMN-GraphSim), a discrete-event simulator. It builds a network from real base-station locations in OpenCellID and national population data, attaches users, places UPFs the way an operator might, and adds up the state. We ran it on Movistar's network in Spain and on Verizon's in the USA.
+To see the difference at operator scale, we built [PLMN-GraphSim](https://github.com/Fundacio-i2CAT/PLMN-GraphSim), a discrete-event simulator. It builds a network from real base-station locations in OpenCellID and national population data, attaches users, places UPFs the way an operator might, and adds up the state. We ran it on six operators: Movistar, Vodafone and Orange in Spain, and Verizon, AT&T and T-Mobile in the USA.
 
-For Movistar, the 5G forwarding state across the core comes to 1,395 MB, while 6G-RUPA needs 0.82 MB for the same topology: roughly 1,700 times less. Verizon's larger network gives 9,435 MB against 2.06 MB, about 4,600 times less.
+With Movistar's base stations, the 5G forwarding state across the core comes to 1,394 MiB and 6G-RUPA needs 0.53 MiB, about 2,600 times less. Verizon's larger network gives 9,436 MiB against 1.30 MiB, about 7,300 times less.
 
-{{< alert >}}
-**Update, October 2026.** The peer-reviewed version of this work is now published in [IEEE Access](https://doi.org/10.1109/ACCESS.2026.3743970), and its figures differ from the preprint's: 1,394 MiB against 0.53 MiB for Movistar (2,626 times less) and 9,436 MiB against 1.30 MiB for Verizon (7,283 times less). The conclusion is the same, three to four orders of magnitude, and the rest of this article still follows the preprint.
-{{< /alert >}}
+Those figures load each operator with the whole country's mobile users, as a stress test, and no operator serves everyone. Since the 5G side shrinks in step with the number of users, you can correct for that by hand: with 35 % of the market Verizon's gap would be about 2,500 times. The lowest ratio among the market shares and session counts in the paper is about 1,700.
 
-{{< figure src="images/memory-vs-users-movistar-spain.png" alt="Line chart of forwarding-state memory against active sessions. The 5G line rises steadily to about 460 MB at 40 million sessions; the 6G-RUPA line stays at zero." caption="Forwarding-state memory in a centralized UPF of the simulated Movistar network in Spain, as the number of active sessions grows. From the preprint." >}}
+{{< diagram src="images/memory-vs-sessions.svg" alt="Line chart of forwarding memory against active sessions for Movistar's base stations. The 5G line rises in a straight line to 1,394 MiB at 61 million sessions. The 6G-RUPA line stays flat at 0.53 MiB." caption="Forwarding memory across the core with Movistar's base stations, drawn from the paper's model: 24 bytes per session in 5G, 12 bytes per base station in 6G-RUPA." >}}
 
 I care more about the shape of that chart than about the exact figures, which depend on how many bytes each entry takes. The 5G line is straight because every session adds the same few entries; the 6G-RUPA line stays flat because it only moves when someone builds a base station.
 
 ## Why a few gigabytes are a problem
 
-A server has plenty of RAM, so 9 GB might not sound alarming. Forwarding at line rate is another matter: the hardware that does it keeps its tables in small, fast on-chip memory, and you count that budget in megabytes. A table of a couple of megabytes fits there. One of several gigabytes has to live further away, in slower memory, and every lookup pays for the trip.
+A server has plenty of RAM, so 9 GB might not sound alarming. Forwarding at line rate is another matter: the hardware that does it keeps its tables in small, fast on-chip memory, and you count that budget in megabytes. A table of a megabyte or two fits there. One of several gigabytes has to live further away, in slower memory, and every lookup pays for the trip.
 
 I want to be careful with that argument. PLMN-GraphSim counts state; it doesn't forward packets, so what it shows is which tables could fit in fast memory, not a measured speed-up.
 

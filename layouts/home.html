@@ -40,6 +40,20 @@
 </section>
 {{- end }}
 
+{{- with where (partialCached "data.html" .).software "featured" true }}
+<section class="wrap" aria-labelledby="home-prototype">
+  <div class="band">
+    <h2 class="band__title" id="home-prototype">Prototype</h2>
+    <div>
+      {{ partial "software.html" (dict "featured" true) }}
+      {{- with site.GetPage "/software" }}
+      <p class="more"><a href="{{ .RelPermalink }}">All software and data</a></p>
+      {{- end }}
+    </div>
+  </div>
+</section>
+{{- end }}
+
 {{- $talk := "" }}
 {{- range where $publications "kind" "talk" }}{{ if and (not $talk) .youtube }}{{ $talk = . }}{{ end }}{{ end }}
 {{- with $talk }}

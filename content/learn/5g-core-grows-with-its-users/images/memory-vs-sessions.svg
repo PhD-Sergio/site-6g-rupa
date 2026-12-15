@@ -1,0 +1,16 @@
+<svg viewBox="0 0 680 320" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <line x1="70" y1="262.0" x2="558" y2="262.0" class="dg-grid"/><text x="62" y="266.0" class="dg-end dg-s">0</text>
+  <line x1="70" y1="185.3" x2="558" y2="185.3" class="dg-grid"/><text x="62" y="189.3" class="dg-end dg-s">500</text>
+  <line x1="70" y1="108.7" x2="558" y2="108.7" class="dg-grid"/><text x="62" y="112.7" class="dg-end dg-s">1,000</text>
+  <line x1="70" y1="32.0" x2="558" y2="32.0" class="dg-grid"/><text x="62" y="36.0" class="dg-end dg-s">1,500</text>
+  <text x="70.0" y="282" class="dg-mid dg-s">0</text>
+  <text x="230.0" y="282" class="dg-mid dg-s">20</text>
+  <text x="390.0" y="282" class="dg-mid dg-s">40</text>
+  <text x="550.0" y="282" class="dg-mid dg-s">60</text>
+  <text x="70" y="14" class="dg-s">Forwarding memory, MiB</text>
+  <text x="314" y="306" class="dg-mid dg-s">Active sessions, millions</text>
+  <path d="M70.0 262.0 L557.3 48.2" class="dg-line dg-strong"/>
+  <path d="M70.0 261.9 L557.3 261.9" class="dg-flow"/>
+  <text x="567.3" y="50.2" class="dg-h">5G</text><text x="567.3" y="67.2">1,394 MiB</text>
+  <text x="567.3" y="248.0" class="dg-h">6G-RUPA</text><text x="567.3" y="265.0">0.53 MiB</text>
+</svg>

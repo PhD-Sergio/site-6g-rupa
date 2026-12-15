@@ -34,6 +34,11 @@ static/fonts/            Self-hosted Archivo and Source Serif 4 (SIL OFL)
 - **Explainers**: add a page bundle under `content/learn/` with
   `categories: ["Article"]`; the Learn page only lists that category.
   `content/posts/` only holds older copies of news items; `/posts/` redirects to `/learn/`.
+- **Plain-language pages**: every paper gets one. Write it as an explainer
+  under `content/learn/`, then set `explained: /learn/<slug>/` on the paper's
+  entry in `data/publications.yaml` (or `data/software.yaml`). That adds the
+  link under the paper, the source box on the page, and its place under "The
+  papers in plain words" on `/learn/`.
 - **Videos**: add or update an entry in `data/videos.yaml`. Set `youtube`
   (video id) or `drive` (Google Drive file id, shared as "Anyone with the
   link"); without either the video is listed as coming soon.
@@ -48,7 +53,8 @@ static/fonts/            Self-hosted Archivo and Source Serif 4 (SIL OFL)
   `pdftoppm -f 1 -l 1 -r 100 -png -singlefile paper.pdf assets/img/research/name`.
 
 Shortcodes: `pdf` (embedded PDF with open/download buttons), `publications`,
-`software`, and `alert` (a highlighted note).
+`software`, `alert` (a highlighted note), and `diagram` (an SVG from the page
+bundle, inlined so it follows the light and dark themes).
 
 Terminology: the site names the architecture's layers "N Layer" and
 "N−1 Layer", as in the papers; avoid "DIF".

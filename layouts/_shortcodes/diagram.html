@@ -1,0 +1,13 @@
+{{- /*
+  An SVG from the page bundle, inlined so it follows the light and dark themes.
+  Style shapes with the .dg-* classes in main.css instead of fixed colours.
+  Usage: {{< diagram src="images/name.svg" alt="What it shows" caption="Markdown caption" >}}
+*/ -}}
+{{- $svg := .Page.Resources.GetMatch (.Get "src") -}}
+{{- if not $svg }}{{ errorf "diagram: %q not found in %s" (.Get "src") .Page.Path }}{{ end -}}
+<figure class="dg">
+  <div class="dg__scroll" role="img" aria-label="{{ .Get "alt" }}" tabindex="0">{{ $svg.Content | safeHTML }}</div>
+  {{- with .Get "caption" }}
+  <figcaption>{{ . | markdownify }}</figcaption>
+  {{- end }}
+</figure>

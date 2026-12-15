@@ -21,6 +21,7 @@
   </header>
   <div class="article__layout{{ if $toc }} article__layout--toc{{ end }}{{ if .Params.wide }} article__layout--wide{{ end }}">
     <div class="prose">
+      {{- partial "source-box.html" . }}
       {{ .Content }}
     </div>
     {{- with $toc }}

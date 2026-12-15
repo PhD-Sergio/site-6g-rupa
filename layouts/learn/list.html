@@ -1,7 +1,15 @@
 {{ define "main" }}
-{{- /* Videos (data/videos.yaml) first, then the written explainers. */}}
-{{- $videos := (partialCached "data.html" .).videos }}
+{{- /* Videos (data/videos.yaml) first, then the plain-language pages of the
+       papers and the prototype in reading order (oldest paper first), then
+       the other explainers by date. */}}
+{{- $data := partialCached "data.html" . }}
+{{- $videos := $data.videos }}
 {{- $explainers := where .RegularPages "Params.categories" "intersect" (slice "Article" "article") }}
+{{- $papers := slice }}
+{{- range append $data.software (collections.Reverse $data.publications) }}
+  {{- with .explained }}{{ with site.GetPage . }}{{ $papers = $papers | append . }}{{ end }}{{ end }}
+{{- end }}
+{{- $others := $explainers | complement $papers }}
 <div class="wrap">
   <header class="page-head">
     <h1 class="page-head__title">{{ .Title | emojify }}</h1>
@@ -31,11 +39,20 @@
   </section>
   {{- end }}
 
-  <section class="band" aria-labelledby="learn-explainers">
-    <h2 class="band__title" id="learn-explainers">Written explainers</h2>
+  {{- with $papers }}
+  <section class="band" aria-labelledby="learn-papers">
+    <h2 class="band__title" id="learn-papers">The papers in plain words</h2>
     <div>
-      {{- with $explainers }}
-      {{ partial "entry-list.html" (dict "pages" .ByDate.Reverse) }}
+      {{ partial "entry-list.html" (dict "pages" .) }}
+    </div>
+  </section>
+  {{- end }}
+
+  <section class="band" aria-labelledby="learn-explainers">
+    <h2 class="band__title" id="learn-explainers">More explainers</h2>
+    <div>
+      {{- with $others }}
+      {{ partial "entry-list.html" (dict "pages" (sort . "Date" "desc")) }}
       {{- else }}
       <p class="empty">No explainers yet.</p>
       {{- end }}

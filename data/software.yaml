@@ -7,10 +7,32 @@
 # `kind: data` marks a dataset; datasets are listed after the software, as
 # compact text cards.
 #
-# Pictures live under assets/: `logo` replaces the name when set, `image` is
+# Pictures live under assets/: `logo` replaces the name when set (an SVG
+# `logo` is a bare mark, so it sits beside the name instead), `image` is
 # the screenshot, `video` (optional) plays in place of it on hover, and
 # `fit: contain` shows the whole image instead of filling the frame.
+# `explained` is the plain-language page for the entry (under /learn/), and
+# `featured: true` gives it a section on the home page.
 # `demo` is a live demo: the screenshot opens it instead of `url`.
+
+- name: GUPF
+  label: Prototype, Linux kernel
+  featured: true
+  url: https://gupf.6grupa.com
+  explained: /learn/gupf-under-a-real-5g-core/
+  logo: img/research/gupf-mark.svg
+  image: img/research/gupf-site.png
+  description: >-
+    The 6G-RUPA user plane running in the Linux kernel, with no tunnels. An
+    unmodified 5G core (free5GC or Open5GS) drives it like any other UPF, and
+    when a phone moves its address changes while its connections carry on.
+  links:
+    - name: Project site
+      url: https://gupf.6grupa.com
+    - name: How it works
+      url: https://gupf.6grupa.com/how-it-works/
+    - name: Experiments
+      url: https://gupf.6grupa.com/experiments/
 
 - name: LEOPath
   label: Software, Python
@@ -38,6 +60,7 @@
 - name: PLMN-GraphSim
   label: Software, Julia
   url: https://github.com/Fundacio-i2CAT/PLMN-GraphSim
+  logo: img/research/plmn-graphsim-logo.svg
   image: img/research/plmn-graphsim-spain.png
   fit: contain
   description: >-

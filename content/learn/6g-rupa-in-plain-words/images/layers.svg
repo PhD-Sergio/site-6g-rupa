@@ -1,0 +1,27 @@
+<svg viewBox="0 0 680 372" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <text x="10" y="20" class="dg-h">5G: tunnels joined end to end</text>
+  <g>
+    <rect x="10" y="36" width="90" height="46" rx="6" class="dg-box"/><text x="55" y="64" class="dg-mid">Phone</text>
+    <rect x="200" y="36" width="90" height="46" rx="6" class="dg-box"/><text x="245" y="58" class="dg-mid">Base station</text><text x="245" y="74" class="dg-mid dg-s">operator B</text>
+    <rect x="390" y="36" width="90" height="46" rx="6" class="dg-box"/><text x="435" y="58" class="dg-mid">Gateway</text><text x="435" y="74" class="dg-mid dg-s">operator B</text>
+    <rect x="580" y="36" width="90" height="46" rx="6" class="dg-box"/><text x="625" y="58" class="dg-mid">Gateway</text><text x="625" y="74" class="dg-mid dg-s">operator A</text>
+  </g>
+  <rect x="55" y="98" width="188" height="28" rx="4" class="dg-old"/><text x="149" y="117" class="dg-mid">radio protocols</text>
+  <rect x="247" y="98" width="186" height="28" rx="4" class="dg-old"/><text x="340" y="117" class="dg-mid">GTP-U tunnel</text>
+  <rect x="437" y="98" width="188" height="28" rx="4" class="dg-old"/><text x="531" y="117" class="dg-mid">GTP-U tunnel</text>
+  <text x="340" y="146" class="dg-mid dg-s">each joint keeps an entry for every phone</text>
+
+  <line x1="10" y1="168" x2="670" y2="168" class="dg-grid"/>
+
+  <text x="10" y="196" class="dg-h">6G-RUPA: the same layer at two sizes</text>
+  <g>
+    <rect x="10" y="212" width="90" height="46" rx="6" class="dg-box"/><text x="55" y="240" class="dg-mid">Phone</text>
+    <rect x="200" y="212" width="90" height="46" rx="6" class="dg-box"/><text x="245" y="234" class="dg-mid">Base station</text><text x="245" y="250" class="dg-mid dg-s">operator B</text>
+    <rect x="390" y="212" width="90" height="46" rx="6" class="dg-box"/><text x="435" y="234" class="dg-mid">Gateway</text><text x="435" y="250" class="dg-mid dg-s">operator B</text>
+    <rect x="580" y="212" width="90" height="46" rx="6" class="dg-box"/><text x="625" y="234" class="dg-mid">Gateway</text><text x="625" y="250" class="dg-mid dg-s">operator A</text>
+  </g>
+  <rect x="55" y="274" width="570" height="30" rx="4" class="dg-rupa"/><text x="340" y="294" class="dg-mid">Federation layer, shared by the operators</text>
+  <rect x="55" y="310" width="378" height="30" rx="4" class="dg-rupa"/><text x="244" y="330" class="dg-mid">Operator B layer</text>
+  <rect x="437" y="310" width="188" height="30" rx="4" class="dg-old"/><text x="531" y="330" class="dg-mid">link between operators</text>
+  <text x="340" y="362" class="dg-mid dg-s">the base station works only in the operator layer and never opens the one above</text>
+</svg>

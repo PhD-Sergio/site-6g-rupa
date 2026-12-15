@@ -48,6 +48,9 @@
       {{- with .venue }}
       <p class="pub__venue">{{ . | markdownify }}</p>
       {{- end }}
+      {{- with .explained }}
+      <p class="pub__explained"><a href="{{ . | relURL }}">Read it in plain words</a></p>
+      {{- end }}
       {{- with .links }}
       <ul class="pub__links">
         {{- range . }}

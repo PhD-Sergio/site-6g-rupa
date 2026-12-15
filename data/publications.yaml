@@ -10,7 +10,32 @@
 # `image` (under assets/) is the picture; `visual` sets how it is drawn:
 #   page (a page on a stack of pages), poster (a single sheet), figure, or
 #   video (with `youtube`, the video id, and `duration`).
+# `explained` is the plain-language page for the entry (under /learn/). It adds a
+# link here, a source box on that page, and a place in the first list on /learn/.
 # Zenodo links use the concept DOI, which always resolves to the latest version.
+
+- kind: preprint
+  label: Preprint
+  year: 2026
+  title: "One User Plane to Rule Them All: From Handovers to a Network of Networks"
+  authors:
+    - Sergio Giménez-Antón
+    - Eduard Grasa
+    - Jordi Perelló
+    - Maryan Rizinski
+    - Théo Tchilinguirian
+    - Lubomir Chitkushev
+    - John Day
+  venue: Zenodo
+  url: https://doi.org/10.5281/zenodo.24848161
+  explained: /learn/every-move-is-one-address-change/
+  image: img/research/pub-icc-mobility-2026.png
+  visual: page
+  links:
+    - name: PDF on Zenodo
+      url: https://doi.org/10.5281/zenodo.24848161
+    - name: Simulation data
+      url: https://doi.org/10.5281/zenodo.23393104
 
 - kind: paper
   label: Journal article
@@ -24,9 +49,10 @@
     - Mohammadreza Mosahebfard
     - John Day
     - Lubomir Chitkushev
-  venue: "*Computer Networks*, art. 112923"
+  venue: "*Computer Networks* 292, art. 112923"
   note: Open access
   url: https://doi.org/10.1016/j.comnet.2026.112923
+  explained: /learn/satellites-that-route-by-arithmetic/
   image: img/research/pub-leo-topological-2026.png
   visual: page
   links:
@@ -50,6 +76,7 @@
     - Jordi Perelló
   venue: "*IEEE Access* 14: 160298–160318"
   url: https://doi.org/10.1109/ACCESS.2026.3743970
+  explained: /learn/5g-core-grows-with-its-users/
   image: img/research/pub-mno-scalability-2026.png
   visual: figure
   links:
@@ -73,6 +100,7 @@
   note: Cover article
   position: true   # the home page links this as "the position paper"
   url: https://doi.org/10.3390/computers13080186
+  explained: /learn/6g-rupa-in-plain-words/
   image: img/research/pub-computers-2024.png
   visual: page
   links:

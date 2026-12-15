@@ -1,0 +1,17 @@
+{{- /*
+  On a plain-language page, says which paper or prototype it explains.
+  The match is the entry whose `explained` is this page, in
+  data/publications.yaml or data/software.yaml.
+*/ -}}
+{{- $data := partialCached "data.html" . -}}
+{{- $path := .RelPermalink -}}
+{{- range $data.publications }}{{ if eq (.explained | default "" | relURL) $path }}
+<aside class="callout source-box">
+  <p>The plain-language version of <a href="{{ .url | relURL }}">{{ .title }}</a> ({{ .venue | markdownify }}, {{ .year }}).</p>
+</aside>
+{{- end }}{{ end }}
+{{- range $data.software }}{{ if eq (.explained | default "" | relURL) $path }}
+<aside class="callout source-box">
+  <p>About <a href="{{ .url | relURL }}">{{ .name }}</a>, the 6G-RUPA prototype. Commands and full results are on its own site.</p>
+</aside>
+{{- end }}{{ end -}}

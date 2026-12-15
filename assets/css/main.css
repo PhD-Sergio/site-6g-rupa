@@ -823,6 +823,13 @@ svg {
   font-weight: 600;
 }
 
+.pub__explained {
+  margin: 0.7rem 0 0;
+  font-family: var(--sans);
+  font-size: 0.9375rem;
+  font-weight: 650;
+}
+
 /* Pictures. Each one links where the title does. Hovering anywhere on an
    entry lifts the page out of its frame, and for multi-page documents fans
    the pages behind it: the same stack of layers as the mark. */
@@ -1287,6 +1294,18 @@ svg {
   box-shadow: inset 0 0 0 1px var(--rule);
 }
 
+.sw__lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.sw__mark {
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .pub__sheet,
   .pub__sheet::before,
@@ -1694,6 +1713,99 @@ svg {
 .chroma .kr,
 .chroma .nb {
   font-weight: 650;
+}
+
+/* ---------- Diagrams (the diagram shortcode, inline SVG) ---------- */
+
+.dg__scroll {
+  overflow-x: auto;
+}
+
+.dg svg {
+  display: block;
+  width: 100%;
+  min-width: 33rem;
+  height: auto;
+  font-family: var(--sans);
+}
+
+.dg text {
+  fill: var(--ink);
+  font-size: 13px;
+}
+
+.dg .dg-s {
+  fill: var(--muted);
+  font-size: 11.5px;
+}
+
+.dg .dg-h {
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.dg .dg-code {
+  font-family: var(--mono);
+  font-size: 11.5px;
+}
+
+.dg .dg-mid {
+  text-anchor: middle;
+}
+
+.dg .dg-end {
+  text-anchor: end;
+}
+
+.dg .dg-box {
+  fill: var(--paper-2);
+  stroke: var(--muted);
+}
+
+.dg .dg-rupa {
+  fill: var(--teal-tint);
+  stroke: var(--teal-ink);
+}
+
+.dg .dg-old {
+  fill: var(--hatch);
+  stroke: var(--muted);
+}
+
+.dg .dg-line {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.5;
+}
+
+.dg .dg-strong {
+  stroke-width: 2.5;
+}
+
+.dg .dg-flow {
+  fill: none;
+  stroke: var(--teal-ink);
+  stroke-width: 2.5;
+}
+
+.dg .dg-dash {
+  stroke-dasharray: 5 4;
+}
+
+.dg .dg-label {
+  fill: var(--paper);
+}
+
+.dg .dg-grid {
+  stroke: var(--rule);
+}
+
+.dg .dg-tip {
+  fill: var(--muted);
+}
+
+.dg .dg-tip-flow {
+  fill: var(--teal-ink);
 }
 
 /* ---------- Shortcodes ---------- */
